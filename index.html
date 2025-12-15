@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>SportStyle Store</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --color-principal: #111827;
+      --color-secundario: #16a34a;
+      --color-acento: #2563eb;
+      --color-fondo: #f3f4f6;
+      --color-blanco: #ffffff;
+      --color-texto: #111827;
+      --color-gris: #6b7280;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: var(--color-fondo);
+      color: var(--color-texto);
+      line-height: 1.5;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* HEADER */
+    header {
+      background: var(--color-principal);
+      color: var(--color-blanco);
+      padding: 12px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .header-contenido {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-icono {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 2px solid var(--color-secundario);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 18px;
+    }
+
+    .logo-texto h1 {
+      font-size: 18px;
+    }
+
+    .logo-texto span {
+      font-size: 11px;
+      color: #9ca3af;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 14px;
+    }
+
+    nav a {
+      padding: 6px 10px;
+      border-radius: 999px;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    nav a:hover {
+      background: var(--color-blanco);
+      color: var(--color-principal);
+    }
+
+    /* BOTÓN CARRITO (DECORATIVO) */
+    .carrito-btn {
+      border-radius: 999px;
+      padding: 6px 12px;
+      border: 1px solid #4b5563;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      background: #1f2937;
+    }
+
+    .carrito-btn span {
+      font-size: 16px;
+    }
+
+    .carrito-btn:hover {
+      background: #111827;
+    }
+
+    /* HERO */
+    .hero {
+      background: #030712;
+      color: var(--color-blanco);
+      padding: 30px 20px;
+    }
+
+    .hero-contenido {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 28px;
+      align-items: center;
+    }
+
+    .hero-texto h2 {
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+
+    .hero-texto p {
+      font-size: 14px;
+      color: #e5e7eb;
+      margin-bottom: 16px;
+    }
+
+    .hero-etiquetas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .badge {
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: #111827;
+      border: 1px solid #374151;
+      color: #e5e7eb;
+    }
+
+    .badge-verde {
+      border-color: var(--color-secundario);
+      color: #bbf7d0;
+    }
+
+    .badge-azul {
+      border-color: var(--color-acento);
+      color: #bfdbfe;
+    }
+
+    .hero-botones {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 14px;
+      border: none;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .btn-primario {
+      background: var(--color-secundario);
+      color: #f9fafb;
+    }
+
+    .btn-primario:hover {
+      background: #15803d;
+    }
+
+    .btn-secundario {
+      background: transparent;
+      color: #e5e7eb;
+      border: 1px solid #4b5563;
+    }
+
+    .btn-secundario:hover {
+      background: #111827;
+    }
+
+    .hero-imagen {
+      background: linear-gradient(135deg, #111827, #1e293b);
+      border-radius: 20px;
+      padding: 18px;
+      border: 1px solid #374151;
+      display: grid;
+      gap: 14px;
+    }
+
+    .hero-producto {
+      background: radial-gradient(circle at top left, #22c55e, #111827);
+      border-radius: 18px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .hero-producto-tipo {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #d1fae5;
+    }
+
+    .hero-producto-nombre {
+      font-size: 17px;
+      font-weight: 600;
+    }
+
+    .hero-producto-detalle {
+      font-size: 12px;
+      color: #e5e7eb;
+    }
+
+    .hero-precio {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .hero-precio-actual {
+      font-size: 18px;
+      font-weight: 700;
+      color: #bbf7d0;
+    }
+
+    .hero-precio-antes {
+      font-size: 12px;
+      text-decoration: line-through;
+      color: #9ca3af;
+    }
+
+    .hero-marcas {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      color: #9ca3af;
+    }
+
+    .hero-marcas span {
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid #4b5563;
+    }
+
+    /* SECCIONES GENERALES */
+    .seccion {
+      padding: 35px 20px;
+    }
+
+    .contenedor {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .seccion-titulo {
+      font-size: 22px;
+      margin-bottom: 6px;
+      text-align: center;
+    }
+
+    .seccion-subtitulo {
+      font-size: 14px;
+      color: var(--color-gris);
+      margin-bottom: 22px;
+      text-align: center;
+    }
+
+    /* FILTROS / CATEGORÍAS */
+    .filtros {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid #d1d5db;
+      font-size: 13px;
+      background: #fff;
+    }
+
+    .chip-activo {
+      background: #111827;
+      color: #f9fafb;
+      border-color: #111827;
+    }
+
+    /* GRID DE PRODUCTOS */
+    .productos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 18px;
+    }
+
+    .producto-card {
+      background: var(--color-blanco);
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid #e5e7eb;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .producto-img {
+      height: 150px;
+      background: linear-gradient(135deg, #111827, #4b5563);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #f9fafb;
+      font-size: 36px;
+    }
+
+    .producto-info {
+      padding: 12px 14px 10px 14px;
+      display: grid;
+      gap: 4px;
+      font-size: 13px;
+    }
+
+    .producto-marca {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--color-gris);
+    }
+
+    .producto-nombre {
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .producto-detalle {
+      font-size: 12px;
+      color: var(--color-gris);
+    }
+
+    .producto-footer {
+      padding: 0 14px 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+    }
+
+    .producto-precio {
+      font-weight: 700;
+      color: var(--color-secundario);
+    }
+
+    .producto-btn {
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid #111827;
+      background: #111827;
+      color: #f9fafb;
+      cursor: pointer;
+    }
+
+    .producto-btn:hover {
+      background: #020617;
+    }
+
+    /* SECCIÓN MARCAS */
+    .marcas-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+
+    .marca-card {
+      background: var(--color-blanco);
+      border-radius: 14px;
+      border: 1px solid #e5e7eb;
+      padding: 14px 16px;
+      font-size: 13px;
+    }
+
+    .marca-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      gap: 10px;
+    }
+
+    .marca-nombre {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .marca-etiqueta {
+      font-size: 11px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid #d1d5db;
+      color: var(--color-gris);
+    }
+
+    .marca-lista {
+      margin-top: 6px;
+      font-size: 12px;
+      color: var(--color-gris);
+    }
+
+    .marca-lista span {
+      display: inline-block;
+      margin-right: 6px;
+    }
+
+    /* SECCIÓN OFERTAS */
+    .ofertas-wrapper {
+      background: #111827;
+      color: #f9fafb;
+      border-radius: 18px;
+      padding: 18px 18px 16px 18px;
+      border: 1px solid #1f2937;
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: 18px;
+      margin-top: 8px;
+    }
+
+    .ofertas-texto h3 {
+      font-size: 18px;
+      margin-bottom: 4px;
+    }
+
+    .ofertas-texto p {
+      font-size: 13px;
+      color: #e5e7eb;
+      margin-bottom: 10px;
+    }
+
+    .ofertas-etiquetas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 11px;
+    }
+
+    .oferta-chip {
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: #1f2937;
+      border: 1px dashed #4b5563;
+    }
+
+    .ofertas-caja {
+      background: radial-gradient(circle at top right, #22c55e, #111827);
+      border-radius: 16px;
+      padding: 10px 12px;
+      display: grid;
+      gap: 4px;
+      font-size: 12px;
+    }
+
+    .ofertas-caja span {
+      color: #bbf7d0;
+    }
+
+    /* SECCIÓN CONTACTO */
+    .contacto-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 20px;
+    }
+
+    form {
+      background: var(--color-blanco);
+      border-radius: 16px;
+      border: 1px solid #e5e7eb;
+      padding: 16px 16px 14px 16px;
+      font-size: 13px;
+    }
+
+    .campo {
+      margin-bottom: 10px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 12px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    textarea,
+    select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid #d1d5db;
+      font-size: 13px;
+    }
+
+    textarea {
+      min-height: 80px;
+      resize: vertical;
+    }
+
+    .info-contacto {
+      background: var(--color-blanco);
+      border-radius: 16px;
+      border: 1px solid #e5e7eb;
+      padding: 16px;
+      font-size: 13px;
+    }
+
+    .info-contacto p {
+      margin-bottom: 6px;
+      color: var(--color-gris);
+    }
+
+    .info-contacto strong {
+      color: #111827;
+    }
+
+    .info-badge {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #ecfdf3;
+      color: #15803d;
+      font-size: 11px;
+      border: 1px solid #bbf7d0;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #020617;
+      color: #9ca3af;
+      padding: 18px 20px;
+      margin-top: 35px;
+      font-size: 12px;
+    }
+
+    .footer-contenido {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .hero-contenido,
+      .ofertas-wrapper,
+      .contacto-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .header-contenido {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header>
+    <div class="header-contenido">
+      <div class="logo">
+        <div class="logo-icono">SS</div>
+        <div class="logo-texto">
+          <h1>SportStyle Store</h1>
+          <span>Prendas y accesorios deportivos</span>
+        </div>
+      </div>
+
+      <nav>
+        <ul>
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#hombre">Hombre</a></li>
+          <li><a href="#mujer">Mujer</a></li>
+          <li><a href="#accesorios">Accesorios</a></li>
+          <li><a href="#marcas">Marcas</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+
+      <button class="carrito-btn">
+        <span>🛒</span> Carrito
+      </button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+    <div class="hero-contenido">
+      <div class="hero-texto">
+        <h2>Rinde al máximo con estilo deportivo</h2>
+        <p>
+          Encuentra prendas, tenis y accesorios deportivos inspirados en las mejores marcas como Nike y Adidas.
+          Ropa cómoda, ligera y diseñada para entrenar, competir o vivir tu día a día con estilo urbano.
+        </p>
+
+        <div class="hero-etiquetas">
+          <span class="badge badge-verde">Nuevas colecciones entrenamiento</span>
+          <span class="badge badge-azul">Running · Gym · Street</span>
+          <span class="badge">Envíos a todo el país</span>
+        </div>
+
+        <div class="hero-botones">
+          <a href="#hombre" class="btn btn-primario">Ver prendas hombre</a>
+          <a href="#mujer" class="btn btn-secundario">Ver prendas mujer</a>
+        </div>
+      </div>
+
+      <div class="hero-imagen">
+        <div class="hero-producto">
+          <div class="hero-producto-tipo">Colección running</div>
+          <div class="hero-producto-nombre">Conjunto deportivo premium</div>
+          <div class="hero-producto-detalle">
+            Camiseta dry-fit + pantaloneta ligera, ideal para entrenamientos intensos y carreras de fondo.
+          </div>
+          <div class="hero-precio">
+            <span class="hero-precio-actual">$189.900</span>
+            <span class="hero-precio-antes">$229.900</span>
+          </div>
+        </div>
+
+        <div class="hero-marcas">
+          <span>Inspirado en Nike®</span>
+          <span>Inspirado en Adidas®</span>
+          <span>Accesorios training</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN HOMBRE -->
+  <section class="seccion" id="hombre">
+    <div class="contenedor">
+      <h2 class="seccion-titulo">Colección hombre</h2>
+      <p class="seccion-subtitulo">
+        Prendas deportivas para correr, entrenar en el gimnasio o usar a diario.
+      </p>
+
+      <div class="filtros">
+        <span class="chip chip-activo">Todo</span>
+        <span class="chip">Camisetas</span>
+        <span class="chip">Pantalonetas</span>
+        <span class="chip">Tenis</span>
+        <span class="chip">Sudaderas</span>
+      </div>
+
+      <div class="productos-grid">
+        <article class="producto-card">
+          <div class="producto-img">👕</div>
+          <div class="producto-info">
+            <span class="producto-marca">Nike · Running</span>
+            <span class="producto-nombre">Camiseta dry-fit hombre</span>
+            <p class="producto-detalle">
+              Tela ligera, tecnología que absorbe el sudor, ideal para entrenamientos intensos.
+            </p>
+          </div>
+          <div class="producto-footer">
+            <span class="producto-precio">$89.900</span>
+            <button class="producto-btn">Agregar</button>
+          </div>
+        </article>
+
+        <article class="producto-card">
+          <div class="producto-img">👖</div>
+          <div class="producto-info">
+            <span class="producto-marca">Adidas · Training</span>
+            <span class="producto-nombre">Pantaloneta deportiva</span>
+            <p class="producto-detalle">
+              Cintura ajustable, bolsillos laterales y tejido respirable para mayor comodidad.
+            </p>
+          </div>
+          <div class="producto-footer">
+            <span class="producto-precio">$79.900</span>
+            <button class="producto-btn">Agregar</button>
+          </div>
+        </article>
+
+        <article class="producto-card">
+          <div class="producto-img">👟</div>
+          <div class="producto-info">
+            <span class="producto-marca">Nike · Air</span>
+            <span class="producto-nombre">Tenis running ligeros</span>
+            <p class="producto-detalle">
+              Suela con amortiguación y agarre, perfectos para correr en asfalto o cinta.
+            </p>
+          </div>
+          <div class="producto-footer">
+            <span class="producto-precio">$299.900</span>
+            <button class="producto-btn">Agregar</button>
+          </div>
+        </article>
+
+        <article class="producto-card">
+          <div class="producto-img">🧥</div>
+          <div class="producto-info">
+            <span class="producto-marca">Adidas · Street</span>
+            <span class="producto-nombre">Chaqueta deportiva</span>
+            <p class="producto-detalle">
+              Estilo urbano, interior suave y diseño ideal para clima fresco.
+            </p>
+          </div>
+          <div class="producto-footer">
+            <span class="producto-precio">$219.900</span>
+            <button class="producto-btn">Agregar</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN MUJER -->
+  <section class="seccion" id="mujer">
+    <div class="contenedor">
+      <h2 class="seccion-titulo">Colección mujer</h2>
+      <p class="seccion-subtitulo">
+        Leggins, tops, tenis y outfits completos para entrenamiento, yoga y uso diario.
+      </p>
+
+      <div class="filtros">
+        <span class="chip chip-activo">Todo</span>
+        <span class="chip">Leggins</span>
+        <span class="chip">Tops deportivos</span>
+        <span class="chip">Tenis</span>
+        <span class="chip">Conjuntos</span>
+      </div>
+
+      <div class="productos-grid">
+        <article class="producto-card">
+          <div class="producto-img">🩳</div>
+          <div class="producto-info">
+            <span class="producto-marca">Nike · Training</span>
+            <span class="producto-nombre">Leggins de compresión</span>
+            <p class="producto-detalle">
+              Tiro alto, se ajusta al cuerpo y ofrece soporte durante tus rutinas.
+            </p>
+          </div>
+          <div class="producto-footer">
+            <span class="producto-precio">$119.900</span>
+            <button class="producto-btn">Agregar</button>
+          </div>
+        </article>
+
+        <article class="producto-card">
+          <div class="producto-img">👚</div>
+          <div class="producto-info">
+            <span class="producto-marca">Adidas · Studio</span>
+            <span class="producto-nombre">Top deportivo</span>
+            <p class="producto-detalle">
+              Tirantes cómodos, buen soporte y tela respirable para yoga o gimnasio.
+            </p>
+          </div>
+          <div class="producto-footer">
+            <span class="producto-precio">$69.900</span>
+            <button class="producto-btn">Agregar</button>
+          </div>
+        </article>
+
+        <article class="producto-card">
+          <div class="producto-img">👟</div>
+          <div class="producto-info">
+            <span class="producto-marca">Nike · Zoom</span>
+            <span class="producto-nombre">Tenis running mujer</span>
+            <p class="producto-detalle">
+              Ligeros, cómodos y con buena amortiguación para carreras y entrenamientos.
+            </p>
+          </div>
+          <div class="producto-footer">
+            <span class="producto-precio">$299.900</span>
+            <button class="producto-btn">Agregar</button>
+          </div>
+        </article>
+
+        <article class="producto-card">
+          <div class="producto-img">🧵</div>
+          <div class="producto-info">
+            <span class="producto-marca">Adidas · Lifestyle</span>
+            <span class="producto-nombre">Conjunto casual deportivo</span>
+            <p class="producto-detalle">
+              Buzo + pantalón suave con diseño minimalista para uso diario.
+            </p>
+          </div>
+          <div class="producto-footer">
+            <span class="producto-precio">$239.900</span>
+            <button class="producto-btn">Agregar</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACCESORIOS -->
+  <section class="seccion" id="accesorios">
+    <div class="contenedor">
+      <h2 class="seccion-titulo">Accesorios deportivos</h2>
+      <p class="seccion-subtitulo">
+        Gorras, medias, morrales, riñoneras y más para complementar tu outfit deportivo.
+      </p>
+
+      <div class="productos-grid">
+        <article class="producto-card">
+          <div class="producto-img">🧢</div>
+          <div class="producto-info">
+            <span class="producto-marca">Nike · Cap</span>
+            <span class="producto-nombre">Gorra deportiva</span>
+            <p class="producto-detalle">
+              Visera curva, ajustable y con paneles respirables para entrenar al aire libre.
+            </p>
+          </div>
+          <div class="producto-footer">
+            <span class="producto-precio">$59.900</span>
+            <button class="producto-btn">Agregar</button>
+          </div>
+        </article>
+
+        <article class="producto-card">
+          <div class="producto-img">🎒</div>
+          <div class="producto-info">
+            <span class="producto-marca">Adidas · Backpack</span>
+            <span class="producto-nombre">Morrale deportivo</span>
+            <p class="producto-detalle">
+              Compartimento principal amplio, bolsillo para botella y correas acolchadas.
+            </p>
+          </div>
+          <div class="producto-footer">
+            <span class="producto-precio">$129.900</span>
+            <button class="producto-btn">Agregar</button>
+          </div>
+        </article>
+
+        <article class="producto-card">
+          <div class="producto-img">🧦</div>
+          <div class="producto-info">
+            <span class="producto-marca">Nike · Socks</span>
+            <span class="producto-nombre">Medias deportivas</span>
+            <p class="producto-detalle">
+              Pack de 3 pares, acolchadas en talón y punta para mayor comodidad.
+            </p>
+          </div>
+          <div class="producto-footer">
+            <span class="producto-precio">$39.900</span>
+            <button class="producto-btn">Agregar</button>
+          </div>
+        </article>
+
+        <article class="producto-card">
+          <div class="producto-img">🎽</div>
+          <div class="producto-info">
+            <span class="producto-marca">Adidas · Training</span>
+            <span class="producto-nombre">Guantes de gimnasio</span>
+            <p class="producto-detalle">
+              Antideslizantes, protegen tus manos durante levantamiento de pesas.
+            </p>
+          </div>
+          <div class="producto-footer">
+            <span class="producto-precio">$49.900</span>
+            <button class="producto-btn">Agregar</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARCAS -->
+  <section class="seccion" id="marcas">
+    <div class="contenedor">
+      <h2 class="seccion-titulo">Marcas destacadas</h2>
+      <p class="seccion-subtitulo">
+        Trabajamos con prendas inspiradas en las líneas más populares del mundo deportivo.
+      </p>
+
+      <div class="marcas-grid">
+        <article class="marca-card">
+          <div class="marca-header">
+            <span class="marca-nombre">Nike</span>
+            <span class="marca-etiqueta">Running · Training</span>
+          </div>
+          <p>
+            Estilo deportivo enfocado en rendimiento, con diseños pensados para corredores, atletas de gimnasio y amantes
+            del streetwear.
+          </p>
+          <div class="marca-lista">
+            <span>#camisetas</span>
+            <span>#tenis</span>
+            <span>#gorra</span>
+          </div>
+        </article>
+
+        <article class="marca-card">
+          <div class="marca-header">
+            <span class="marca-nombre">Adidas</span>
+            <span class="marca-etiqueta">Training · Lifestyle</span>
+          </div>
+          <p>
+            Ropa cómoda, versátil y con un enfoque urbano para entrenar, estudiar, salir con amigos o simplemente estar relajado.
+          </p>
+          <div class="marca-lista">
+            <span>#sudaderas</span>
+            <span>#leggins</span>
+            <span>#morrales</span>
+          </div>
+        </article>
+
+        <article class="marca-card">
+          <div class="marca-header">
+            <span class="marca-nombre">Street Sport</span>
+            <span class="marca-etiqueta">Colección propia</span>
+          </div>
+          <p>
+            Línea inspirada en las grandes marcas, con diseños cómodos y precios más accesibles para uso diario.
+          </p>
+          <div class="marca-lista">
+            <span>#buzos</span>
+            <span>#conjuntos</span>
+            <span>#accesorios</span>
+          </div>
+        </article>
+      </div>
+
+      <!-- OFERTAS -->
+      <div class="ofertas-wrapper">
+        <div class="ofertas-texto">
+          <h3>Ofertas especiales de la semana</h3>
+          <p>
+            Combina prendas y accesorios y recibe descuentos progresivos según el número de productos en tu carrito.
+          </p>
+          <div class="ofertas-etiquetas">
+            <span class="oferta-chip">2 productos · -10%</span>
+            <span class="oferta-chip">3 productos · -15%</span>
+            <span class="oferta-chip">4 productos o más · -20%</span>
+          </div>
+        </div>
+        <div class="ofertas-caja">
+          <div>Promo outfit completo</div>
+          <span>Camiseta + pantaloneta + medias + gorra</span>
+          <div style="margin-top: 4px; font-size: 11px; color:#e5e7eb;">
+            Ideal para armar tu primer set de entrenamiento o renovar tu armario deportivo.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section class="seccion" id="contacto">
+    <div class="contenedor">
+      <h2 class="seccion-titulo">Contacto y pedidos</h2>
+      <p class="seccion-subtitulo">
+        Escríbenos para hacer tu pedido, cotizar envíos o resolver dudas de tallas y productos.
+      </p>
+
+      <div class="contacto-grid">
+        <form>
+          <div class="campo">
+            <label for="nombre">Nombre completo</label>
+            <input type="text" id="nombre" placeholder="Escribe tu nombre" />
+          </div>
+
+          <div class="campo">
+            <label for="correo">Correo electrónico</label>
+            <input type="email" id="correo" placeholder="tucorreo@ejemplo.com" />
+          </div>
+
+          <div class="campo">
+            <label for="tipo">Tipo de producto</label>
+            <select id="tipo">
+              <option value="">Selecciona una opción</option>
+              <option value="hombre">Prendas hombre</option>
+              <option value="mujer">Prendas mujer</option>
+              <option value="accesorios">Accesorios</option>
+              <option value="tenis">Tenis</option>
+            </select>
+          </div>
+
+          <div class="campo">
+            <label for="mensaje">Mensaje</label>
+            <textarea id="mensaje" placeholder="Cuéntanos qué estás buscando, talla, color, marca, etc."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primario">Enviar mensaje</button>
+        </form>
+
+        <div class="info-contacto">
+          <p><strong>WhatsApp:</strong> +52 </p>
+          <p><strong>Instagram:</strong> @sportstyle.store</p>
+          <p><strong>Horarios de atención:</strong> Lunes a sábado · 9:00 a.m. - 7:00 p.m.</p>
+          <p><strong>Dirección (tienda física):</strong> Calle 00 # 00-00, Zona Deportiva, Ciudad.</p>
+          <span class="info-badge">Envíos nacionales y pagos contraentrega en zonas seleccionadas</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-contenido">
+      <span>© 2025 SportStyle Store. Sitio demostrativo de ropa y accesorios deportivos.</span>
+      <span>Marcas mencionadas solo como referencia deportiva.</span>
+    </div>
+  </footer>
+</body>
+</html>
